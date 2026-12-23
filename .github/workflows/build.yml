@@ -1,0 +1,33 @@
+name: Build KOCH CITY
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        working-directory: "./Новая папка (3)"
+        run: npm install
+
+      - name: Build EXE
+        working-directory: "./Новая папка (3)"
+        run: npm run dist
+
+      - name: Upload EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: KOCH-CITY-EXE
+          path: "Новая папка (3)/dist/*.exe"
