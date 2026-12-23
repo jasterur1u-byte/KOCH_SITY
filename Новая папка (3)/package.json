@@ -1,0 +1,32 @@
+{
+  "name": "koch-city",
+  "version": "3.2.0",
+  "description": "КОЧ-СИТИ — открытый 3D-город",
+  "main": "main.js",
+  "author": "Koch City",
+  "license": "UNLICENSED",
+  "scripts": {
+    "build": "vite build",
+    "start": "npm run build && electron .",
+    "dist": "npm run build && electron-builder --win nsis"
+  },
+  "dependencies": { "three": "0.160.0" },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3",
+    "vite": "^5.4.14"
+  },
+  "build": {
+    "appId": "ru.kochcity.game",
+    "productName": "КОЧ-СИТИ",
+    "directories": { "output": "dist" },
+    "files": ["main.js", "app-dist/**/*", "package.json"],
+    "win": { "target": ["nsis"] },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}
